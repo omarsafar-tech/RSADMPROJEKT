@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Basketball Legends – Entdecke die größten Basketballspieler aller Zeiten.">
+<title>Basketball Legends | Die größten Spieler</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101010;
+    color: white;
+}
+
+header {
+    background: #181818;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #f58220;
+}
+
+.logo {
+    color: #ff8c26;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #ff8c26;
+}
+
+.hero {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+    background:
+    linear-gradient(90deg, rgba(0,0,0,.9), rgba(0,0,0,.3)),
+    url("https://images.unsplash.com/photo-1546519638-68e109498ffc?w=1600")
+    center/cover;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 65px);
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #ff8c26;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #ddd;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: #ff8c26;
+    color: black;
+    padding: 14px 28px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+section {
+    padding: 65px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.section-title span {
+    color: #ff8c26;
+}
+
+.subtitle {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 35px;
+}
+
+.search {
+    display: block;
+    margin: 0 auto 35px;
+    padding: 14px;
+    width: min(100%, 400px);
+    background: #222;
+    border: 1px solid #555;
+    border-radius: 5px;
+    color: white;
+    font-size: 16px;
+}
+
+.players {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #1c1c1c;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform .3s;
+    border: 1px solid #333;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #ff8c26;
+}
+
+.card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    background: #292929;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card h3 {
+    color: #ff8c26;
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #ccc;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.card a {
+    color: #ff9a43;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
+
+.about {
+    background: #191919;
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.8;
+    color: #ccc;
+}
+
+footer {
+    background: #080808;
+    padding: 30px 8%;
+    text-align: center;
+    color: #888;
+    line-height: 2;
+}
+
+footer a {
+    color: #ff8c26;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+@media(max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 60px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🏀 BASKETBALL LEGENDS</div>
+    <nav>
+        <a href="#start">Start</a>
+        <a href="#spieler">Spieler</a>
+        <a href="#about">Über uns</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero" id="start">
+    <div class="hero-content">
+        <h1>THE HOME OF <span>BASKETBALL</span></h1>
+        <p>
+            Entdecke die größten Legenden der Basketballgeschichte.
+            Von Michael Jordan bis LeBron James –
+            hier dreht sich alles um die besten Spieler aller Zeiten.
+        </p>
+        <a href="#spieler" class="btn">Spieler entdecken →</a>
+    </div>
+</section>
+
+<section id="spieler">
+    <h2 class="section-title">DIE GRÖSSTEN <span>LEGENDEN</span></h2>
+    <p class="subtitle">Eine Auswahl der bekanntesten Basketballspieler aller Zeiten.</p>
+
+    <input
+        class="search"
+        type="search"
+        id="search"
+        placeholder="Spieler suchen..."
+        aria-label="Spieler suchen"
+    >
+
+    <div class="players" id="playerList">
+
+        <article class="card">
+            <img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?w=700"
+                 alt="Basketball-Spielfeld">
+            <div class="card-content">
+                <h3>Michael Jordan</h3>
+                <p>Sechsfacher NBA-Champion und eine der größten Legenden der Basketballgeschichte.</p>
+                <a href="https://de.wikipedia.org/wiki/Michael_Jordan" target="_blank" rel="noopener noreferrer">Mehr erfahren →</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="https://images.unsplash.com/photo-1504450758481-7338eba7524a?w=700"
+                 alt="Basketball in einer Halle">
+            <div class="card-content">
+                <h3>LeBron James</h3>
+                <p>NBA-Superstar, vierfacher NBA-Champion und einer der vielseitigsten Spieler aller Zeiten.</p>
+                <a href="https://de.wikipedia.org/wiki/LeBron_James" target="_blank" rel="noopener noreferrer">Mehr erfahren →</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?w=700"
+                 alt="Basketballspiel">
+            <div class="card-content">
+                <h3>Kobe Bryant</h3>
+                <p>Fünffacher NBA-Champion und bekannt für seine außergewöhnliche Arbeitsmoral.</p>
+                <a href="https://de.wikipedia.org/wiki/Kobe_Bryant" target="_blank" rel="noopener noreferrer">Mehr erfahren →</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="https://images.unsplash.com/photo-1574623452334-1e0ac2b3ccb4?w=700"
+                 alt="Sporthalle">
+            <div class="card-content">
+                <h3>Shaquille O'Neal</h3>
+                <p>Dominanter Center und vierfacher NBA-Champion mit beeindruckender Präsenz.</p>
+                <a href="https://de.wikipedia.org/wiki/Shaquille_O%E2%80%99Neal" target="_blank" rel="noopener noreferrer">Mehr erfahren →</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="https://images.unsplash.com/photo-1519861531473-9200262188bf?w=700"
+                 alt="Basketball">
+            <div class="card-content">
+                <h3>Stephen Curry</h3>
+                <p>Vierfacher NBA-Champion, der das moderne Spiel mit seinem Dreipunktewurf geprägt hat.</p>
+                <a href="https://de.wikipedia.org/wiki/Stephen_Curry" target="_blank" rel="noopener noreferrer">Mehr erfahren →</a>
+            </div>
+        </article>
+
+        <article class="card">
+            <img src="https://images.unsplash.com/photo-1504450758481-7338eba7524a?w=700"
+                 alt="Basketballplatz">
+            <div class="card-content">
+                <h3>Magic Johnson</h3>
+                <p>Fünffacher NBA-Champion und einer der besten Spielmacher der Geschichte.</p>
+                <a href="https://de.wikipedia.org/wiki/Magic_Johnson" target="_blank" rel="noopener noreferrer">Mehr erfahren →</a>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2 class="section-title">ÜBER <span>BASKETBALL</span></h2>
+    <p>
+        Basketball ist mehr als nur ein Sport. Leidenschaft,
+        Teamgeist, Disziplin und spektakuläre Leistungen machen
+        diesen Sport weltweit beliebt. Auf Basketball Legends
+        feiern wir die Spieler, die Geschichte geschrieben haben.
+    </p>
+</section>
+
+</main>
+
+<footer>
+    <p>© 2026 Basketball Legends – Unabhängige Fan-Webseite</p>
+    <p>
+        <a href="#start">Startseite</a>
+        <a href="#spieler">Spieler</a>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+    </p>
+    <p>Diese Webseite ist nicht offiziell mit der NBA verbunden.</p>
+</footer>
+
+<script>
+const search = document.getElementById("search");
+const cards = document.querySelectorAll(".card");
+
+search.addEventListener("input", function() {
+    const value = this.value.toLowerCase();
+
+    cards.forEach(card => {
+        const name = card.querySelector("h3").textContent.toLowerCase();
+        card.style.display = name.includes(value) ? "" : "none";
+    });
+});
+</script>
+
+</body>
+</html>
