@@ -1,631 +1,197 @@
-<!DOCTYPE html>
-<html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description"
-          content="Basketball Legends – Entdecke die größten Basketballspieler aller Zeiten.">
-
-    <title>Basketball Legends | Die größten Spieler</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background: #101010;
-            color: white;
-        }
-
-        header {
-            background: #181818;
-            padding: 22px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid #f58220;
-        }
-
-        .logo {
-            color: #ff8c26;
-            font-size: 25px;
-            font-weight: bold;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 22px;
-            transition: 0.3s;
-        }
-
-        nav a:hover {
-            color: #ff8c26;
-        }
-
-        .hero {
-            min-height: 480px;
-            display: flex;
-            align-items: center;
-            padding: 70px 10%;
-
-            background:
-                linear-gradient(90deg, rgba(0, 0, 0, .9), rgba(0, 0, 0, .3)),
-                url("https://images.unsplash.com/photo-1546519638-68e109498ffc?w=1600")
-                center / cover;
-        }
-
-        .hero-content {
-            max-width: 650px;
-        }
-
-        .hero h1 {
-            font-size: clamp(40px, 7vw, 65px);
-            margin-bottom: 20px;
-        }
-
-        .hero h1 span {
-            color: #ff8c26;
-        }
-
-        .hero p {
-            font-size: 18px;
-            line-height: 1.7;
-            color: #ddd;
-            margin-bottom: 30px;
-        }
-
-        .btn {
-            display: inline-block;
-            background: #ff8c26;
-            color: black;
-            padding: 14px 28px;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 5px;
-            transition: .3s;
-        }
-
-        .btn:hover {
-            background: #ffad5c;
-            transform: translateY(-2px);
-        }
-
-        section {
-            padding: 65px 8%;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 35px;
-            margin-bottom: 15px;
-        }
-
-        .section-title span {
-            color: #ff8c26;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: #aaa;
-            margin-bottom: 35px;
-        }
-
-        .search {
-            display: block;
-            margin: 0 auto 35px;
-            padding: 14px;
-            width: min(100%, 400px);
-            background: #222;
-            border: 1px solid #555;
-            border-radius: 5px;
-            color: white;
-            font-size: 16px;
-        }
-
-        .search:focus {
-            outline: 2px solid #ff8c26;
-        }
-
-        .players {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 25px;
-        }
-
-        .card {
-            background: #1c1c1c;
-            border-radius: 10px;
-            overflow: hidden;
-            transition: transform .3s, border-color .3s;
-            border: 1px solid #333;
-        }
-
-        .card:hover {
-            transform: translateY(-8px);
-            border-color: #ff8c26;
-        }
-
-        .card img {
-            width: 100%;
-            height: 240px;
-            object-fit: cover;
-            background: #292929;
-        }
-
-        .card-content {
-            padding: 20px;
-        }
-
-        .card h3 {
-            color: #ff8c26;
-            font-size: 23px;
-            margin-bottom: 10px;
-        }
-
-        .card p {
-            color: #ccc;
-            line-height: 1.6;
-            margin-bottom: 18px;
-        }
-
-        .details-btn {
-            background: #ff8c26;
-            color: #111;
-            border: none;
-            padding: 11px 15px;
-            border-radius: 5px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: .3s;
-        }
-
-        .details-btn:hover {
-            background: #ffad5c;
-            transform: scale(1.03);
-        }
-
-        .no-results {
-            grid-column: 1 / -1;
-            text-align: center;
-            color: #aaa;
-            font-size: 18px;
-            padding: 30px;
-        }
-
-        .about {
-            background: #191919;
-            text-align: center;
-        }
-
-        .about p {
-            max-width: 750px;
-            margin: auto;
-            line-height: 1.8;
-            color: #ccc;
-        }
-
-        footer {
-            background: #080808;
-            padding: 30px 8%;
-            text-align: center;
-            color: #888;
-            line-height: 2;
-        }
-
-        footer a {
-            color: #ff8c26;
-            text-decoration: none;
-            margin: 0 10px;
-        }
-
-        footer a:hover {
-            text-decoration: underline;
-        }
-
-        /* Detail-Fenster */
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, .85);
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            z-index: 10;
-        }
-
-        .modal.active {
-            display: flex;
-        }
-
-        .modal-content {
-            position: relative;
-            background: #1c1c1c;
-            max-width: 650px;
-            width: 100%;
-            max-height: 90vh;
-            overflow-y: auto;
-            padding: 30px;
-            border-radius: 12px;
-            text-align: center;
-            border: 1px solid #ff8c26;
-            animation: modalOpen .25s ease;
-        }
-
-        @keyframes modalOpen {
-            from {
-                opacity: 0;
-                transform: scale(.9);
-            }
-
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        .modal-content img {
-            width: 190px;
-            height: 190px;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 4px solid #ff8c26;
-            margin-bottom: 15px;
-        }
-
-        .modal-content h2 {
-            color: #ff8c26;
-            margin-bottom: 10px;
-            font-size: 30px;
-        }
-
-        .modal-content p {
-            color: #ccc;
-            line-height: 1.7;
-        }
-
-        .modal-info {
-            color: #aaa !important;
-            margin-bottom: 20px;
-        }
-
-        .modal-description {
-            margin-top: 25px;
-        }
-
-        .close {
-            position: absolute;
-            right: 18px;
-            top: 10px;
-            background: none;
-            border: none;
-            color: white;
-            font-size: 34px;
-            cursor: pointer;
-            line-height: 1;
-        }
-
-        .close:hover {
-            color: #ff8c26;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin: 25px 0;
-        }
-
-        .stats div {
-            background: #292929;
-            padding: 15px 8px;
-            border-radius: 8px;
-        }
-
-        .stats strong {
-            display: block;
-            color: #ff8c26;
-            font-size: 18px;
-            margin-bottom: 6px;
-        }
-
-        .stats span {
-            color: #aaa;
-            font-size: 13px;
-        }
-
-        @media (max-width: 650px) {
-            header {
-                flex-direction: column;
-                gap: 18px;
-            }
-
-            nav a {
-                margin: 0 7px;
-                font-size: 14px;
-            }
-
-            .hero {
-                padding: 60px 7%;
-            }
-
-            .hero h1 {
-                font-size: 42px;
-            }
-
-            .stats {
-                grid-template-columns: 1fr;
-            }
-
-            .modal-content {
-                padding: 25px 18px;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-    <header>
-        <div class="logo">🏀 BASKETBALL LEGENDS</div>
-
-        <nav>
-            <a href="#start">Start</a>
-            <a href="#spieler">Spieler</a>
-            <a href="#about">Über uns</a>
-        </nav>
-    </header>
-
-    <main>
-
-        <section class="hero" id="start">
-            <div class="hero-content">
-                <h1>
-                    THE HOME OF
-                    <span>BASKETBALL</span>
-                </h1>
-
-                <p>
-                    Entdecke die größten Legenden der Basketballgeschichte.
-                    Von Michael Jordan bis LeBron James – hier dreht sich
-                    alles um die besten Spieler aller Zeiten.
-                </p>
-
-                <a href="#spieler" class="btn">
-                    Spieler entdecken →
-                </a>
-            </div>
-        </section>
-
-        <section id="spieler">
-            <h2 class="section-title">
-                DIE GRÖSSTEN <span>LEGENDEN</span>
-            </h2>
-
-            <p class="subtitle">
-                Klicke auf einen Spieler, um mehr Informationen zu erhalten.
-            </p>
-
-            <input
-                class="search"
-                type="search"
-                id="search"
-                placeholder="Spieler suchen..."
-                aria-label="Spieler suchen"
-            >
-
-            <div class="players" id="playerList"></div>
-        </section>
-
-        <section class="about" id="about">
-            <h2 class="section-title">
-                ÜBER <span>BASKETBALL</span>
-            </h2>
-
-            <p>
-                Basketball ist mehr als nur ein Sport. Leidenschaft,
-                Teamgeist, Disziplin und spektakuläre Leistungen machen
-                diesen Sport weltweit beliebt. Auf Basketball Legends
-                feiern wir die Spieler, die Geschichte geschrieben haben.
-            </p>
-        </section>
-
-    </main>
-
-    <!-- Fenster mit den Spielerdetails -->
-    <div class="modal" id="playerModal" aria-hidden="true">
-        <div class="modal-content">
-
-            <button
-                class="close"
-                id="closeModal"
-                aria-label="Fenster schließen">
-                &times;
-            </button>
-
-            <img id="modalImage" src="" alt="">
-
-            <h2 id="modalName"></h2>
-
-            <p class="modal-info" id="modalInfo"></p>
-
-            <div class="stats">
-                <div>
-                    <strong id="modalPosition"></strong>
-                    <span>Position</span>
-                </div>
-
-                <div>
-                    <strong id="modalTeam"></strong>
-                    <span>Team</span>
-                </div>
-
-                <div>
-                    <strong id="modalTitles"></strong>
-                    <span>NBA-Titel</span>
-                </div>
-            </div>
-
-            <p class="modal-description" id="modalDescription"></p>
-        </div>
-    </div>
-
-    <footer>
-        <p>
-            © 2026 Basketball Legends – Unabhängige Fan-Webseite
-        </p>
-
-        <p>
-            <a href="#start">Startseite</a>
-            <a href="#spieler">Spieler</a>
-            <a href="#about">Über uns</a>
-        </p>
-
-        <p>
-            Diese Webseite ist nicht offiziell mit der NBA verbunden.
-        </p>
-    </footer>
-
-    <script>
-        const players = [
-            {
-                name: "Michael Jordan",
-                image: "https://images.unsplash.com/photo-1519861531473-9200262188bf?w=700",
-                info: "Chicago Bulls | 1963 geboren",
-                position: "Shooting Guard",
-                team: "Chicago Bulls",
-                titles: "6",
-                description:
-                    "Michael Jordan gilt als einer der erfolgreichsten Basketballspieler aller Zeiten. Er gewann sechs NBA-Meisterschaften und prägte die Basketballkultur weltweit. Besonders bekannt wurde er durch seine spektakulären Würfe, seine Athletik und seinen großen Siegeswillen."
-            },
-
-            {
-                name: "LeBron James",
-                image: "https://images.unsplash.com/photo-1504450758481-7338eba7524a?w=700",
-                info: "Los Angeles Lakers | 1984 geboren",
-                position: "Small Forward",
-                team: "Los Angeles Lakers",
-                titles: "4",
-                description:
-                    "LeBron James ist für seine Vielseitigkeit, Spielübersicht und außergewöhnliche Langlebigkeit bekannt. Er kann punkten, Rebounds holen und seine Mitspieler hervorragend einsetzen. Dadurch gehört er zu den komplettesten Spielern der Basketballgeschichte."
-            },
-
-            {
-                name: "Kobe Bryant",
-                image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=700",
-                info: "Los Angeles Lakers | 1978–2020",
-                position: "Shooting Guard",
-                team: "Los Angeles Lakers",
-                titles: "5",
-                description:
-                    "Kobe Bryant war bekannt für seine Disziplin, seinen Ehrgeiz und seine spektakulären Würfe. Seine besondere Einstellung wird häufig als Mamba Mentality bezeichnet. Er inspirierte viele junge Basketballspieler auf der ganzen Welt."
-            },
-
-            {
-                name: "Stephen Curry",
-                image: "https://images.unsplash.com/photo-1519861531473-9200262188bf?w=700",
-                info: "Golden State Warriors | 1988 geboren",
-                position: "Point Guard",
-                team: "Golden State Warriors",
-                titles: "4",
-                description:
-                    "Stephen Curry revolutionierte den Basketball durch seine außergewöhnliche Dreipunktewurf-Technik. Er gilt als einer der besten Distanzschützen der NBA-Geschichte und veränderte dadurch die Spielweise vieler Mannschaften."
-            },
-
-            {
-                name: "Shaquille O'Neal",
-                image: "https://images.unsplash.com/photo-1574623452334-1e0ac2b3ccb4?w=700",
-                info: "Los Angeles Lakers | 1972 geboren",
-                position: "Center",
-                team: "Los Angeles Lakers",
-                titles: "4",
-                description:
-                    "Shaquille O'Neal dominierte die Zone mit seiner Größe, Kraft und Athletik. Er war besonders nah am Korb kaum zu stoppen. Neben seiner Basketballkarriere wurde er auch als Entertainer und Unternehmer bekannt."
-            },
-
-            {
-                name: "Magic Johnson",
-                image: "https://images.unsplash.com/photo-1504450758481-7338eba7524a?w=700",
-                info: "Los Angeles Lakers | 1959 geboren",
-                position: "Point Guard",
-                team: "Los Angeles Lakers",
-                titles: "5",
-                description:
-                    "Magic Johnson war einer der kreativsten Spielmacher der Basketballgeschichte. Besonders berühmt waren seine präzisen Pässe, seine außergewöhnliche Spielübersicht und seine Fähigkeit, seine Mannschaft besser zu machen."
-            },
-
-            {
-                name: "Giannis Antetokounmpo",
-                image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=700",
-                info: "Milwaukee Bucks | 1994 geboren",
-                position: "Power Forward",
-                team: "Milwaukee Bucks",
-                titles: "1",
-                description:
-                    "Giannis Antetokounmpo verbindet Größe, Geschwindigkeit und Kraft. Wegen seiner vielseitigen Spielweise wird er oft als Greek Freak bezeichnet. Er kann mehrere Positionen spielen und ist sowohl offensiv als auch defensiv sehr stark."
-            },
-
-            {
-                name: "Kevin Durant",
-                image: "https://images.unsplash.com/photo-1519861531473-9200262188bf?w=700",
-                info: "NBA | 1988 geboren",
-                position: "Small Forward",
-                team: "Phoenix Suns",
-                titles: "2",
-                description:
-                    "Kevin Durant ist für seine Größe, seine Wurfstärke und seine technische Qualität bekannt. Trotz seiner Körpergröße kann er den Ball sehr gut kontrollieren und aus vielen Positionen punkten."
-            }
-        ];
-
-        const playerList = document.getElementById("playerList");
-        const search = document.getElementById("search");
-
-        const modal = document.getElementById("playerModal");
-        const closeModalButton = document.getElementById("closeModal");
-
-        const modalImage = document.getElementById("modalImage");
-        const modalName = document.getElementById("modalName");
-        const modalInfo = document.getElementById("modalInfo");
-        const modalPosition = document.getElementById("modalPosition");
-        const modalTeam = document.getElementById("modalTeam");
-        const modalTitles = document.getElementById("modalTitles");
-        const modalDescription = document.getElementById("modalDescription");
-
-        function showPlayers(playerArray) {
-            playerList.innerHTML = "";
-
-            if (playerArray.length === 0) {
-                playerList.innerHTML = `
-                    <p class="no-results">
-                        Kein Spieler gefunden.
-                    </p>
-                `;
-                return;
-            }
-
-            playerArray.forEach(player => {
-                const card = document.createElement("article");
-                card.className = "card";
-
-                card.innerHTML = `
-                    <img
-                        src="${player.image}"
-                        alt="Basketballbild für ${player.name}"
-                        loading="lazy"
-                    >
-
-                    <div class="card-content">
-                        <h3>${player.name}</
+<script>
+const players = [
+  {
+    name: "Michael Jordan",
+    image: "https://images.unsplash.com/photo-1519861531473-9200262188bf?w=700",
+    info: "Chicago Bulls | Jahrgang 1963",
+    position: "Shooting Guard",
+    team: "Chicago Bulls",
+    titles: "6",
+    description: "Michael Jordan gewann sechs NBA-Meisterschaften und gilt als eine der prägendsten Figuren der Basketballgeschichte. Seine Athletik, seine Würfe und sein Siegeswille machten ihn weltweit bekannt."
+  },
+  {
+    name: "LeBron James",
+    image: "https://images.unsplash.com/photo-1504450758481-7338eba7524a?w=700",
+    info: "Los Angeles Lakers | Jahrgang 1984",
+    position: "Small Forward",
+    team: "Los Angeles Lakers",
+    titles: "4",
+    description: "LeBron James ist für seine Vielseitigkeit, Spielübersicht und außergewöhnliche Karriere bekannt. Er kann punkten, passen, Rebounds holen und mehrere Positionen verteidigen."
+  },
+  {
+    name: "Kobe Bryant",
+    image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=700",
+    info: "Los Angeles Lakers | 1978–2020",
+    position: "Shooting Guard",
+    team: "Los Angeles Lakers",
+    titles: "5",
+    description: "Kobe Bryant wurde für seine Disziplin, seinen Ehrgeiz und seine berühmte Mamba Mentality bekannt. Er gewann fünf NBA-Titel mit den Los Angeles Lakers."
+  },
+  {
+    name: "Stephen Curry",
+    image: "https://images.unsplash.com/photo-1519861531473-9200262188bf?w=700",
+    info: "Golden State Warriors | Jahrgang 1988",
+    position: "Point Guard",
+    team: "Golden State Warriors",
+    titles: "4",
+    description: "Stephen Curry veränderte den modernen Basketball mit seiner außergewöhnlichen Dreipunktewurf-Technik und gilt als einer der besten Distanzschützen der NBA."
+  },
+  {
+    name: "Shaquille O'Neal",
+    image: "https://images.unsplash.com/photo-1574623452334-1e0ac2b3ccb4?w=700",
+    info: "Los Angeles Lakers | Jahrgang 1972",
+    position: "Center",
+    team: "Los Angeles Lakers",
+    titles: "4",
+    description: "Shaquille O'Neal dominierte die Zone mit seiner Größe, Kraft und Athletik. In Korbnähe war er für viele Gegner kaum zu stoppen."
+  },
+  {
+    name: "Magic Johnson",
+    image: "https://images.unsplash.com/photo-1504450758481-7338eba7524a?w=700",
+    info: "Los Angeles Lakers | Jahrgang 1959",
+    position: "Point Guard",
+    team: "Los Angeles Lakers",
+    titles: "5",
+    description: "Magic Johnson war einer der kreativsten Spielmacher der Basketballgeschichte. Seine Pässe und seine Spielübersicht machten ihn zu einer Lakers-Legende."
+  },
+  {
+    name: "Giannis Antetokounmpo",
+    image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?w=700",
+    info: "Milwaukee Bucks | Jahrgang 1994",
+    position: "Power Forward",
+    team: "Milwaukee Bucks",
+    titles: "1",
+    description: "Giannis verbindet Größe, Geschwindigkeit und Kraft. Er kann mehrere Positionen spielen und ist sowohl offensiv als auch defensiv sehr stark."
+  },
+  {
+    name: "Kevin Durant",
+    image: "https://images.unsplash.com/photo-1519861531473-9200262188bf?w=700",
+    info: "Phoenix Suns | Jahrgang 1988",
+    position: "Small Forward",
+    team: "Phoenix Suns",
+    titles: "2",
+    description: "Kevin Durant ist für seine Größe, seine Wurfstärke und seine technische Qualität bekannt. Trotz seiner Körpergröße kann er aus vielen Positionen punkten."
+  },
+  {
+    name: "Larry Bird",
+    image: "https://images.unsplash.com/photo-1504450758481-7338eba7524a?w=700",
+    info: "Boston Celtics | 1956–2022",
+    position: "Small Forward",
+    team: "Boston Celtics",
+    titles: "3",
+    description: "Larry Bird war ein außergewöhnlicher Werfer, Passgeber und Anführer. Er prägte die große Rivalität zwischen den Boston Celtics und den Los Angeles Lakers."
+  },
+  {
+    name: "Tim Duncan",
+    image: "https://images.unsplash.com/photo-1574623452334-1e0ac2b3ccb4?w=700",
+    info: "San Antonio Spurs | Jahrgang 1976",
+    position: "Power Forward",
+    team: "San Antonio Spurs",
+    titles: "5",
+    description: "Tim Duncan war für seine ruhige Spielweise, seine defensive Stärke und seine zuverlässigen Würfe bekannt. Er gewann fünf NBA-Meisterschaften."
+  }
+];
+
+const playerList = document.getElementById("playerList");
+const search = document.getElementById("search");
+const modal = document.getElementById("playerModal");
+const closeModalButton = document.getElementById("closeModal");
+
+const modalImage = document.getElementById("modalImage");
+const modalName = document.getElementById("modalName");
+const modalInfo = document.getElementById("modalInfo");
+const modalPosition = document.getElementById("modalPosition");
+const modalTeam = document.getElementById("modalTeam");
+const modalTitles = document.getElementById("modalTitles");
+const modalDescription = document.getElementById("modalDescription");
+
+function showPlayers(playerArray) {
+  playerList.innerHTML = "";
+
+  if (playerArray.length === 0) {
+    playerList.innerHTML = `<p class="no-results">Kein Spieler gefunden.</p>`;
+    return;
+  }
+
+  playerArray.forEach((player, index) => {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    card.innerHTML = `
+      <img src="${player.image}"
+           alt="Basketballbild für ${player.name}"
+           loading="lazy"
+           onerror="this.src='https://images.unsplash.com/photo-1546519638-68e109498ffc?w=700'">
+
+      <div class="card-content">
+        <h3>${player.name}</h3>
+        <p>${player.info}</p>
+        <button class="details-btn" type="button" data-index="${index}">
+          Details anzeigen
+        </button>
+      </div>
+    `;
+
+    playerList.appendChild(card);
+  });
+
+  document.querySelectorAll(".details-btn").forEach(button => {
+    button.addEventListener("click", () => {
+      openModal(playerArray[button.dataset.index]);
+    });
+  });
+}
+
+function openModal(player) {
+  modalImage.src = player.image;
+  modalImage.alt = `Porträt von ${player.name}`;
+  modalName.textContent = player.name;
+  modalInfo.textContent = player.info;
+  modalPosition.textContent = player.position;
+  modalTeam.textContent = player.team;
+  modalTitles.textContent = player.titles;
+  modalDescription.textContent = player.description;
+
+  modal.classList.add("active");
+  modal.setAttribute("aria-hidden", "false");
+  closeModalButton.focus();
+}
+
+function closeModal() {
+  modal.classList.remove("active");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+search.addEventListener("input", () => {
+  const searchTerm = search.value.toLowerCase().trim();
+
+  const filteredPlayers = players.filter(player =>
+    player.name.toLowerCase().includes(searchTerm) ||
+    player.team.toLowerCase().includes(searchTerm) ||
+    player.position.toLowerCase().includes(searchTerm)
+  );
+
+  showPlayers(filteredPlayers);
+});
+
+closeModalButton.addEventListener("click", closeModal);
+
+modal.addEventListener("click", event => {
+  if (event.target === modal) {
+    closeModal();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && modal.classList.contains("active")) {
+    closeModal();
+  }
+});
+
+showPlayers(players);
+</script>
+</body>
+</html>
 
 
 
